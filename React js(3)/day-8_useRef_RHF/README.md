@@ -1,12 +1,52 @@
-# React + Vite
+# Day 8 — User Management App (React Hook Form)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite user management application built with `react-hook-form` and Tailwind CSS. It lets you create, view, update, and delete user profile cards with live form validation.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Create & Update Users (`Form.jsx`)**:
+  - Uses `react-hook-form` (`mode: "onChange"`) for real-time validation.
+  - Validates `name` (required), `email` (required & email pattern), `mobile` (required, 10 digits), and `image` (required URL).
+  - Pre-fills the form when editing an existing user (`editingIndex`).
+- **View Toggle (`Navbar.jsx`)**:
+  - Toggles between the user creation/update form and the user cards list.
+- **User Cards (`Usercard.jsx`)**:
+  - Displays each user's avatar image, name, email, and mobile number.
+  - Supports **Update** (loads user data back into the form) and **Delete** (removes the user from state).
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React** (`^19.1.1`)
+- **Vite** (`^7.1.7`)
+- **React Hook Form** (`^7.81.0`)
+- **Tailwind CSS** (`^4.3.2` via `@tailwindcss/vite`)
+
+## Project Structure
+
+```text
+day-8_useRef_RHF/
+├── index.html
+├── package.json
+├── vite.config.js
+└── src/
+    ├── App.jsx
+    ├── main.jsx
+    ├── index.css
+    └── components/
+        ├── Form.jsx
+        ├── Navbar.jsx
+        └── Usercard.jsx
+```
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+### Other Scripts
+
+- `npm run build` — Build for production
+- `npm run preview` — Preview the production build
+- `npm run lint` — Run ESLint
