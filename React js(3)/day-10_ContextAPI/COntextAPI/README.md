@@ -1,16 +1,50 @@
-# React + Vite
+# Day 10 — Shopping Cart App (`COntextAPI`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite e-commerce product catalog and shopping cart application styled with Tailwind CSS. Built as part of the Day 10 React module (`day-10_ContextAPI`), currently passing cart and view state via props (`App.jsx` → `Navbar`, `ProductCard`, `Cart`).
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Product Catalog (`App.jsx`, `ProductCard.jsx`)**:
+  - Displays a responsive grid of 20 products across categories (`men's clothing`, `women's clothing`, `jewelery`, `electronics`).
+  - Shows product image, category badge, title, description, price, star rating, review count, and an **Add to Cart** button.
+- **Navigation (`Navbar.jsx`)**:
+  - Switches between the **Home** product listing and the **Cart** view using `isCartOpen` state.
+- **Shopping Cart & Order Summary (`Cart.jsx`)**:
+  - Shows an empty-cart state when no items have been added.
+  - Lists added cart items and computes total item count, subtotal, and total price in the **Order Summary** panel.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** (`^19.2.0`)
+- **Vite** (`^7.3.1`)
+- **Tailwind CSS** (`^4.3.2` via `@tailwindcss/vite`)
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+COntextAPI/
+├── index.html
+├── package.json
+├── vite.config.js
+└── src/
+    ├── App.jsx
+    ├── main.jsx
+    ├── index.css
+    └── components/
+        ├── Cart.jsx
+        ├── Navbar.jsx
+        └── ProductCard.jsx
+```
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+### Other Scripts
+
+- `npm run build` — Build for production
+- `npm run preview` — Preview the production build
+- `npm run lint` — Run ESLint
